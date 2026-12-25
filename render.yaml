@@ -1,0 +1,22 @@
+# Render blueprint for the backend API + WebSocket hub.
+# Frontend is deployed separately on Vercel (root directory: frontend/).
+services:
+  - type: web
+    name: krikbuzz-live-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: node src/server.js
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BALL_INTERVAL_MS
+        value: "2000"
+      - key: JWT_SECRET
+        sync: false        # set a long random value in the Render dashboard
+      - key: MONGODB_URI
+        sync: false        # MongoDB Atlas connection string (optional)
+      - key: GEMINI_API_KEY
+        sync: false        # optional — grounded fallbacks work without it
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
