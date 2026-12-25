@@ -4,7 +4,7 @@ services:
   - type: web
     name: krikbuzz-live-api
     runtime: node
-    plan:free
+    plan: free
     rootDir: backend
     buildCommand: npm install
     startCommand: node src/server.js
